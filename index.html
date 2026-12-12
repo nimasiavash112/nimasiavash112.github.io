@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YOUR NAME — Multimedia &amp; Interactive Media Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- پس‌زمینه ویدیویی و بوم ذرات تعاملی -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="./assets/bg-reel.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+  <canvas id="dotCanvas"></canvas>
+
+  <!-- منوی ناوبری با لینک به صفحات جداگانه -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="nav-links">
+      <a class="nav-item active" href="./">Home</a>
+      <a class="nav-item" href="./portfolio/">Selected Works</a>
+      <a class="nav-item" href="./work/">W.I.P / R&amp;D</a>
+      <a class="nav-item" href="./about/">Artist Statement</a>
+    </div>
+  </nav>
+
+  <!-- محتوای صفحه هوم -->
+  <main id="main-container">
+    <section class="page-section home-hero">
+      <div class="hero-text">
+        <h1>INTERACTIVE</h1>
+        <p class="hero-name">YOUR FULL NAME</p>
+        <p class="hero-subtitle">Multimedia &amp; Interactive Media Artist</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
