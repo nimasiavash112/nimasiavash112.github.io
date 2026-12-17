@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advertising — YOUR NAME</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="view-detail">
+
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="../assets/bg-reel.mp4" type="video/mp4" />
+    </video>
+    <div class="video-overlay"></div>
+  </div>
+  <canvas id="dotCanvas"></canvas>
+
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="nav-links">
+      <a class="nav-item" href="../">Home</a>
+      <a class="nav-item active" href="./">Advertising</a>
+      <a class="nav-item" href="../film/">Film</a>
+      <a class="nav-item" href="../interactive/">Interactive &amp; Game</a>
+    </div>
+  </nav>
+
+  <main id="main-container">
+    <section class="page-section">
+      <div class="portfolio-grid">
+        <div class="project-item"
+             data-title="AD CAMPAIGN 01 (2025)"
+             data-desc="توضیح کوتاه پروژه تبلیغاتی اول.">
+          <img src="../assets/ad1.jpg" alt="Ad Campaign 01" />
+          <div class="project-overlay">
+            <h3>Ad Campaign 01</h3>
+            <p>Commercial / Motion</p>
+          </div>
+        </div>
+        <!-- پروژه‌های تبلیغاتی بعدی را همین‌جا کپی و اضافه کن -->
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox">
+    <button id="close-lightbox" class="close-btn" aria-label="Close Lightbox">&times;</button>
+    <div class="lightbox-content">
+      <div class="lb-img-wrapper">
+        <div id="lb-stage" class="lb-img-stage">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <button id="lb-zoom-btn" class="lb-zoom-btn">Zoom +</button>
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
