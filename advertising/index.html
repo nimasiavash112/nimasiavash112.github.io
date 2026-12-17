@@ -25,22 +25,69 @@
       <a class="nav-item active" href="./">Advertising</a>
       <a class="nav-item" href="../film/">Film</a>
       <a class="nav-item" href="../interactive/">Interactive &amp; Game</a>
+      <a class="nav-item" href="../about/">About</a>
     </div>
   </nav>
 
   <main id="main-container">
     <section class="page-section">
+      <div class="glass-card" style="margin-bottom: 28px;">
+        <div class="text-block">
+          <h2>Advertising &amp; Commercials</h2>
+          <p>
+            Campaign visuals, commercial spots, and brand-driven motion pieces built around clear hooks, visual identity, and audience impact.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- جایگاه لینک یوتیوب در صفحه Advertising: فقط YOUTUBE_AD_ID را با کد ویدیوی خودت جایگزین کن -->
+        <div class="text-block">
+          <h2>Commercial YouTube Link</h2>
+          <p style="margin-bottom: 14px;">
+            لینک یا کد ویدیوی تبلیغاتی یوتیوب را اینجا قرار بده (به‌جای <code>YOUTUBE_AD_ID</code> کد ویدیوی خودت را بنویس):
+          </p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #000;">
+            <iframe
+              src="https://www.youtube.com/embed/YOUTUBE_AD_ID"
+              title="YouTube Advertising Player"
+              style="position: absolute; inset: 0; width: 100%; height: 100%; border: none;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p style="margin-top: 12px; font-size: 0.9rem;">
+            لینک مستقیم یوتیوب:
+            <a href="https://www.youtube.com/watch?v=YOUTUBE_AD_ID" target="_blank" rel="noopener noreferrer" style="color: #ffffff; text-decoration: underline;">
+              Watch Ad on YouTube — لینک مستقیم را هم می‌توانی اینجا بگذاری
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- محل اضافه کردن دستی کارهای تبلیغاتی: هر بلوک .project-item را کپی کن و پایین‌تر بچسبان -->
       <div class="portfolio-grid">
         <div class="project-item"
-             data-title="AD CAMPAIGN 01 (2025)"
-             data-desc="توضیح کوتاه پروژه تبلیغاتی اول.">
+             data-title="AD CAMPAIGN 01 (YEAR)"
+             data-desc="توضیح کوتاه کمپین یا آگهی اول: برند، کانسپت و خروجی کار.">
           <img src="../assets/ad1.jpg" alt="Ad Campaign 01" />
           <div class="project-overlay">
             <h3>Ad Campaign 01</h3>
-            <p>Commercial / Motion</p>
+            <p>Commercial / Campaign</p>
           </div>
         </div>
-        <!-- پروژه‌های تبلیغاتی بعدی را همین‌جا کپی و اضافه کن -->
+
+        <!-- برای اضافه کردن کار تبلیغاتی جدید، این قالب را کپی کن و اطلاعاتش را عوض کن:
+        <div class="project-item"
+             data-title="AD CAMPAIGN 02 (YEAR)"
+             data-desc="توضیح کوتاه کار تبلیغاتی جدید.">
+          <img src="../assets/ad2.jpg" alt="Ad Campaign 02" />
+          <div class="project-overlay">
+            <h3>Ad Campaign 02</h3>
+            <p>Brand Motion / Spot</p>
+          </div>
+        </div>
+        -->
       </div>
     </section>
   </main>
