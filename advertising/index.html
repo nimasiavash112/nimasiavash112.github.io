@@ -8,6 +8,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css" />
+  <style>
+    .glass-accordion {
+      margin-bottom: 24px;
+    }
+
+    .glass-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .glass-accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      transition: transform 0.25s ease;
+      color: rgba(255, 255, 255, 0.8);
+      user-select: none;
+    }
+
+    .glass-accordion[open] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .accordion-content {
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body class="view-detail">
 
@@ -33,15 +67,18 @@
     <section class="page-section">
 
       <!-- باکس شیشه‌ای ۱: کل کمپین GamerTag -->
-      <div class="glass-card" style="margin-bottom: 24px;">
-        <div class="text-block">
-          <h2>GamerTag Application Campaign</h2>
-          <p style="margin-top: 10px; line-height: 1.75; color: rgba(255,255,255,0.88);">
-            Campaign spots created for the GamerTag application, each focusing on a distinct aspect of gaming culture, community, and social play.
-          </p>
-        </div>
+      <details class="glass-card glass-accordion">
+        <summary class="text-block">
+          <div>
+            <h2>GamerTag Application Campaign</h2>
+            <p style="margin-top: 8px; line-height: 1.65; color: rgba(255,255,255,0.82);">
+              Campaign spots created for the GamerTag application — click to view all 4 spots.
+            </p>
+          </div>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </summary>
 
-        <div class="campaign-items" style="display: flex; flex-direction: column; gap: 28px; margin-top: 22px;">
+        <div class="accordion-content" style="display: flex; flex-direction: column; gap: 28px;">
           <!-- 1. Campaign Launch Spot -->
           <div class="text-block" style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);">
             <h3>01 — GamerTag Campaign Launch</h3>
@@ -130,34 +167,42 @@
             </p>
           </div>
         </div>
-      </div>
+      </details>
 
       <!-- باکس شیشه‌ای ۲: Zoom SaaS Motion Graphic -->
-      <div class="glass-card" style="margin-bottom: 24px;">
-        <div class="text-block">
-          <h2>Zoom SaaS Motion Graphic</h2>
-          <p style="margin-top: 10px; line-height: 1.75; color: rgba(255,255,255,0.88);">
-            Motion graphic spot created for Zoom, focusing on clarity, product UI flow, and concise visual storytelling.
-          </p>
-          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #000; margin-top: 16px;">
-            <iframe
-              src="https://player.vimeo.com/video/ZOOM_VIDEO_ID?title=0&byline=0&portrait=0&badge=0"
-              title="Zoom SaaS Motion Graphic"
-              style="position: absolute; inset: 0; width: 100%; height: 100%; border: none;"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-              allowfullscreen>
-            </iframe>
+      <details class="glass-card glass-accordion">
+        <summary class="text-block">
+          <div>
+            <h2>Zoom SaaS Motion Graphic</h2>
+            <p style="margin-top: 8px; line-height: 1.65; color: rgba(255,255,255,0.82);">
+              Motion graphic spot created for Zoom — click to view details.
+            </p>
           </div>
-          <p style="margin-top: 14px; line-height: 1.75; color: rgba(255,255,255,0.9);">
-            Add a short description of your role, animation style, and deliverables for Zoom here.
-          </p>
-          <p style="margin-top: 8px; font-size: 0.9rem;">
-            <a href="https://vimeo.com/ZOOM_VIDEO_ID" target="_blank" rel="noopener noreferrer" style="color: #ffffff; text-decoration: underline;">
-              Watch on Vimeo
-            </a>
-          </p>
+          <span class="accordion-icon" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="accordion-content">
+          <div class="text-block" style="padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);">
+            <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #000;">
+              <iframe
+                src="https://player.vimeo.com/video/ZOOM_VIDEO_ID?title=0&byline=0&portrait=0&badge=0"
+                title="Zoom SaaS Motion Graphic"
+                style="position: absolute; inset: 0; width: 100%; height: 100%; border: none;"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p style="margin-top: 14px; line-height: 1.75; color: rgba(255,255,255,0.9);">
+              Add a short description of your role, animation style, and deliverables for Zoom here.
+            </p>
+            <p style="margin-top: 8px; font-size: 0.9rem;">
+              <a href="https://vimeo.com/ZOOM_VIDEO_ID" target="_blank" rel="noopener noreferrer" style="color: #ffffff; text-decoration: underline;">
+                Watch on Vimeo
+              </a>
+            </p>
+          </div>
         </div>
-      </div>
+      </details>
 
     </section>
   </main>
