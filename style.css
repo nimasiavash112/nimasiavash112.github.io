@@ -239,6 +239,39 @@ body.view-detail .video-overlay {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
+/* --- SOUND TOGGLE BUTTON --- */
+.sound-toggle-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  font-family: 'Syncopate', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(18, 18, 24, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.sound-toggle-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sound-toggle-btn.is-playing {
+  background: #ffffff;
+  color: #0a0a0c;
+  font-weight: 700;
+}
+
 /* --- GLASS CARD --- */
 .glass-card {
   background: rgba(18, 18, 24, 0.56);
@@ -751,6 +784,13 @@ body.view-detail .video-overlay {
   .hero-name {
     font-size: clamp(1.15rem, 5.4vw, 2.2rem);
     letter-spacing: 0.04em;
+  }
+
+  .sound-toggle-btn {
+    right: 14px;
+    bottom: 14px;
+    padding: 8px 13px;
+    font-size: 0.62rem;
   }
 
   .portfolio-grid {
