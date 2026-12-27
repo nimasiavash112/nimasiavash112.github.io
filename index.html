@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NIMA SIAVASH — Portfolio</title>
+  <title>Nima Siavash</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
@@ -31,8 +31,8 @@
 
   <main id="main-container" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 96px 20px 40px;">
     <section class="hero-section" style="width: 100%; display: flex; justify-content: center;">
-      <div class="hero-glass" style="width: 100%; max-width: 680px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;">
-        <h1 class="hero-title" style="margin: 0; text-align: center;">NIMA SIAVASH</h1>
+      <div class="hero-glass hero-glass--interactive" style="width: 100%; max-width: 960px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;">
+        <h1 class="hero-name" id="heroName" tabindex="0">NIMA SIAVASH</h1>
         <div class="hero-divider" style="margin: 0 auto;"></div>
         <p class="hero-subtitle" style="margin: 0; text-align: center;">Multimedia Artist</p>
       </div>
@@ -40,5 +40,35 @@
   </main>
 
   <script src="./script.js"></script>
+  <script>
+    const heroName = document.getElementById('heroName');
+
+    if (heroName && window.matchMedia('(hover: hover)').matches) {
+      heroName.addEventListener('mousemove', (e) => {
+        const rect = heroName.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        heroName.style.setProperty('--tx', `${(nx * 18).toFixed(1)}px`);
+        heroName.style.setProperty('--ty', `${(ny * 10).toFixed(1)}px`);
+        heroName.style.setProperty('--rot', `${(nx * 1.6).toFixed(2)}deg`);
+      });
+
+      heroName.addEventListener('mouseleave', () => {
+        heroName.style.setProperty('--tx', '0px');
+        heroName.style.setProperty('--ty', '0px');
+        heroName.style.setProperty('--rot', '0deg');
+      });
+    }
+
+    if (heroName) {
+      heroName.addEventListener('click', () => {
+        heroName.classList.remove('is-pulsed');
+        void heroName.offsetWidth;
+        heroName.classList.add('is-pulsed');
+        setTimeout(() => heroName.classList.remove('is-pulsed'), 260);
+      });
+    }
+  </script>
 </body>
 </html>
