@@ -171,18 +171,35 @@ body.view-detail .video-overlay {
   color: #eaeaea;
 }
 
+.hero-glass--interactive {
+  max-width: 960px;
+  padding: 40px 28px;
+}
+
 .hero-name {
   position: relative;
   display: inline-block;
+  margin: 0;
+  text-align: center;
   font-family: 'Syncopate', sans-serif;
-  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-size: clamp(2.1rem, 7.5vw, 5.6rem);
   font-weight: 700;
-  letter-spacing: 0.3em;
+  line-height: 0.98;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
-  opacity: 1;
-  padding-bottom: 0.75rem;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+  color: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  user-select: none;
+  --tx: 0px;
+  --ty: 0px;
+  --rot: 0deg;
+  transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot));
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    letter-spacing 0.35s ease,
+    text-shadow 0.35s ease,
+    color 0.35s ease;
+  text-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
 }
 
 .hero-name::after {
@@ -192,6 +209,23 @@ body.view-detail .video-overlay {
   height: 1px;
   margin: 0.65rem auto 0;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+}
+
+.hero-name:hover,
+.hero-name:focus-visible {
+  color: #ffffff;
+  letter-spacing: 0.12em;
+  text-shadow:
+    0 0 28px rgba(255, 255, 255, 0.35),
+    0 16px 45px rgba(0, 0, 0, 0.65);
+  outline: none;
+}
+
+.hero-name.is-pulsed {
+  transform: translate3d(var(--tx), var(--ty), 0) scale(1.03);
+  text-shadow:
+    0 0 42px rgba(255, 255, 255, 0.65),
+    0 18px 50px rgba(0, 0, 0, 0.75);
 }
 
 .hero-subtitle {
@@ -683,6 +717,10 @@ body.view-detail .video-overlay {
   .project-overlay {
     opacity: 1;
   }
+
+  .hero-name {
+    letter-spacing: 0.06em;
+  }
 }
 
 @media (max-width: 640px) {
@@ -733,146 +771,3 @@ body.view-detail .video-overlay {
     padding: 12px;
   }
 }
-```[cite: 3]
-
----
-
-### ۲. کد کامل `script.js`
-
-```javascript
-document.addEventListener('DOMContentLoaded', () => {
-  /* --- ۱. فیلتر دسته‌بندی آثار (در صفحه portfolio) --- */
-  const filterBtns = document.querySelectorAll('.portfolio-menu button');
-  const projectItems = document.querySelectorAll('.project-item');
-
-  if (filterBtns.length && projectItems.length) {
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active-filter'));
-        btn.classList.add('active-filter');
-
-        const filter = btn.getAttribute('data-filter');
-        projectItems.forEach(item => {
-          const match = filter === 'all' || item.getAttribute('data-category') === filter;
-          item.style.display = match ? 'block' : 'none';
-        });
-      });
-    });
-  }
-
-  /* --- ۲. لایت‌باکس و بزرگ‌نمایی تصاویر (در صفحه portfolio) --- */
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxTitle = document.getElementById('lightbox-title');
-  const lightboxDesc = document.getElementById('lightbox-desc');
-  const closeBtn = document.getElementById('close-lightbox');
-  const lbStage = document.getElementById('lb-stage');
-  const zoomBtn = document.getElementById('lb-zoom-btn');
-
-  if (lightbox && lightboxImg && projectItems.length) {
-    projectItems.forEach(item => {
-      item.addEventListener('click', () => {
-        const imgEl = item.querySelector('img');
-        if (!imgEl) return;
-
-        lightboxImg.src = imgEl.getAttribute('src');
-        lightboxImg.alt = imgEl.getAttribute('alt') || '';
-        lightboxTitle.textContent = item.getAttribute('data-title') || '';
-        lightboxDesc.textContent = item.getAttribute('data-desc') || '';
-
-        if (lbStage) lbStage.classList.remove('is-zoomed');
-        if (zoomBtn) zoomBtn.textContent = 'Zoom +';
-
-        lightbox.style.display = 'flex';
-        requestAnimationFrame(() => lightbox.classList.add('active'));
-      });
-    });
-
-    const closeLightbox = () => {
-      lightbox.classList.remove('active');
-      setTimeout(() => {
-        lightbox.style.display = 'none';
-      }, 250);
-    };
-
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-        closeLightbox();
-      }
-    });
-
-    const toggleZoom = () => {
-      if (!lbStage || !zoomBtn) return;
-      lbStage.classList.toggle('is-zoomed');
-      zoomBtn.textContent = lbStage.classList.contains('is-zoomed') ? 'Zoom -' : 'Zoom +';
-    };
-
-    if (zoomBtn) zoomBtn.addEventListener('click', toggleZoom);
-    lightboxImg.addEventListener('click', toggleZoom);
-  }
-
-  /* --- ۳. بوم ذرات تعاملی (Interactive Dot Canvas) --- */
-  const canvas = document.getElementById('dotCanvas');
-  if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ctx = canvas.getContext('2d');
-    let width, height, dots = [];
-    const mouse = { x: -1000, y: -1000 };
-    const spacing = 42;
-
-    const initCanvas = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      dots = [];
-      for (let x = spacing / 2; x < width; x += spacing) {
-        for (let y = spacing / 2; y < height; y += spacing) {
-          dots.push({ baseX: x, baseY: y, x, y });
-        }
-      }
-    };
-
-    window.addEventListener('resize', initCanvas);
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    const animateDots = () => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i];
-        const dx = mouse.x - d.baseX;
-        const dy = mouse.y - d.baseY;
-        const dist = Math.hypot(dx, dy);
-        const maxDist = 140;
-
-        if (dist < maxDist) {
-          const force = (maxDist - dist) / maxDist;
-          d.x = d.baseX - (dx / dist) * force * 16;
-          d.y = d.baseY - (dy / dist) * force * 16;
-        } else {
-          d.x += (d.baseX - d.x) * 0.1;
-          d.y += (d.baseY - d.y) * 0.1;
-        }
-
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(animateDots);
-    };
-
-    initCanvas();
-    animateDots();
-  }
-});
-```[cite: 4]
-
-هر وقت این دو فایل و پوشه `assets` را اضافه کردی و صفحه هوم را دیدی، بگو تا برویم سراغ **بخش دوم: `Selected Works` (`/portfolio/`)**.
