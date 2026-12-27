@@ -12,7 +12,7 @@
 <body class="view-home">
 
   <div class="video-background">
-    <video autoplay muted loop playsinline>
+    <video id="bgVideo" autoplay muted loop playsinline>
       <source src="./assets/loop.mp4" type="video/mp4" />
     </video>
     <div class="video-overlay"></div>
@@ -31,7 +31,7 @@
 
   <main id="main-container" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 96px 20px 40px;">
     <section class="hero-section" style="width: 100%; display: flex; justify-content: center;">
-      <div class="hero-glass hero-glass--interactive" style="width: 100%; max-width: 960px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;">
+      <div class="hero-glass hero-glass--interactive" style="width: 100%; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;">
         <h1 class="hero-name" id="heroName" tabindex="0">NIMA SIAVASH</h1>
         <div class="hero-divider" style="margin: 0 auto;"></div>
         <p class="hero-subtitle" style="margin: 0; text-align: center;">Filmmaker & Multimedia Artist</p>
@@ -39,36 +39,15 @@
     </section>
   </main>
 
+  <button
+    id="soundToggleBtn"
+    class="sound-toggle-btn"
+    type="button"
+    aria-pressed="false"
+    aria-label="Toggle video sound">
+    Sound: Off
+  </button>
+
   <script src="./script.js"></script>
-  <script>
-    const heroName = document.getElementById('heroName');
-
-    if (heroName && window.matchMedia('(hover: hover)').matches) {
-      heroName.addEventListener('mousemove', (e) => {
-        const rect = heroName.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-
-        heroName.style.setProperty('--tx', `${(nx * 18).toFixed(1)}px`);
-        heroName.style.setProperty('--ty', `${(ny * 10).toFixed(1)}px`);
-        heroName.style.setProperty('--rot', `${(nx * 1.6).toFixed(2)}deg`);
-      });
-
-      heroName.addEventListener('mouseleave', () => {
-        heroName.style.setProperty('--tx', '0px');
-        heroName.style.setProperty('--ty', '0px');
-        heroName.style.setProperty('--rot', '0deg');
-      });
-    }
-
-    if (heroName) {
-      heroName.addEventListener('click', () => {
-        heroName.classList.remove('is-pulsed');
-        void heroName.offsetWidth;
-        heroName.classList.add('is-pulsed');
-        setTimeout(() => heroName.classList.remove('is-pulsed'), 260);
-      });
-    }
-  </script>
 </body>
 </html>
