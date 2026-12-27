@@ -172,8 +172,8 @@ body.view-detail .video-overlay {
 }
 
 .hero-glass--interactive {
-  max-width: 960px;
-  padding: 40px 28px;
+  max-width: min(1240px, 94vw);
+  padding: 40px 32px;
 }
 
 .hero-name {
@@ -181,11 +181,12 @@ body.view-detail .video-overlay {
   display: inline-block;
   margin: 0;
   text-align: center;
+  white-space: nowrap;
   font-family: 'Syncopate', sans-serif;
-  font-size: clamp(2.1rem, 7.5vw, 5.6rem);
+  font-size: clamp(1.35rem, 5.2vw, 4.4rem);
   font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: 0.08em;
+  line-height: 1.02;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.95);
   cursor: pointer;
@@ -214,7 +215,7 @@ body.view-detail .video-overlay {
 .hero-name:hover,
 .hero-name:focus-visible {
   color: #ffffff;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-shadow:
     0 0 28px rgba(255, 255, 255, 0.35),
     0 16px 45px rgba(0, 0, 0, 0.65);
@@ -719,7 +720,7 @@ body.view-detail .video-overlay {
   }
 
   .hero-name {
-    letter-spacing: 0.06em;
+    letter-spacing: 0.04em;
   }
 }
 
@@ -741,6 +742,15 @@ body.view-detail .video-overlay {
 
   #main-container {
     padding: 82px 14px 40px;
+  }
+
+  .hero-glass--interactive {
+    padding: 28px 18px;
+  }
+
+  .hero-name {
+    font-size: clamp(1.15rem, 5.4vw, 2.2rem);
+    letter-spacing: 0.04em;
   }
 
   .portfolio-grid {
