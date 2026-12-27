@@ -130,7 +130,62 @@ document.addEventListener('DOMContentLoaded', () => {
     initCanvas();
     animateDots();
   }
-});
-```[cite: 4]
 
-هر وقت این فایل و بقیه موارد صفحه هوم را در مخزن قرار دادی و چک کردی، بگو تا برویم سراغ **بخش دوم: `Selected Works` (`/portfolio/`)**.
+  /* --- ۴. تعامل عنوان اصلی صفحه (NIMA SIAVASH) --- */
+  const heroName = document.getElementById('heroName');
+  if (heroName) {
+    if (window.matchMedia('(hover: hover)').matches) {
+      heroName.addEventListener('mousemove', (e) => {
+        const rect = heroName.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+
+        heroName.style.setProperty('--tx', `${(nx * 18).toFixed(1)}px`);
+        heroName.style.setProperty('--ty', `${(ny * 10).toFixed(1)}px`);
+        heroName.style.setProperty('--rot', `${(nx * 1.6).toFixed(2)}deg`);
+      });
+
+      heroName.addEventListener('mouseleave', () => {
+        heroName.style.setProperty('--tx', '0px');
+        heroName.style.setProperty('--ty', '0px');
+        heroName.style.setProperty('--rot', '0deg');
+      });
+    }
+
+    heroName.addEventListener('click', () => {
+      heroName.classList.remove('is-pulsed');
+      void heroName.offsetWidth;
+      heroName.classList.add('is-pulsed');
+      setTimeout(() => heroName.classList.remove('is-pulsed'), 260);
+    });
+  }
+
+  /* --- ۵. کنترل صدای ویدیوی پس‌زمینه --- */
+  const soundBtn = document.getElementById('soundToggleBtn');
+  const bgVideo = document.getElementById('bgVideo');
+
+  if (soundBtn && bgVideo) {
+    bgVideo.muted = true;
+
+    soundBtn.addEventListener('click', async () => {
+      if (bgVideo.muted) {
+        try {
+          bgVideo.muted = false;
+          bgVideo.volume = 0.5;
+          await bgVideo.play();
+          soundBtn.textContent = 'Sound: On';
+          soundBtn.classList.add('is-playing');
+          soundBtn.setAttribute('aria-pressed', 'true');
+        } catch (err) {
+          bgVideo.muted = true;
+          soundBtn.textContent = 'Audio Error';
+        }
+      } else {
+        bgVideo.muted = true;
+        soundBtn.textContent = 'Sound: Off';
+        soundBtn.classList.remove('is-playing');
+        soundBtn.setAttribute('aria-pressed', 'false');
+      }
+    });
+  }
+});
